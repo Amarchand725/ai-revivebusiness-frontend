@@ -55,7 +55,13 @@ export default function LeadGenDashboard({
   const statusList = Array.isArray(leadsByStatus)
     ? leadsByStatus.filter((item) => !isNewLeadStatus(item?.status ?? item?.name))
     : [];
-  const meetingsData = meetings && typeof meetings === 'object' ? meetings : null;
+  const meetingsData = Array.isArray(meetings)
+    ? meetings.reduce((result, item) => {
+        const key = String(item?.title ?? '').toLowerCase().replace(' meetings', '').replaceAll(' ', '_');
+        if (key) result[key] = item?.value ?? 0;
+        return result;
+      }, {})
+    : meetings && typeof meetings === 'object' ? meetings : null;
   const showMeetings = Boolean(meetingsData);
 
   return (
@@ -108,7 +114,7 @@ export default function LeadGenDashboard({
         </Grid>
         {statusList.map((item) => {
           const status = item?.status ?? item?.name ?? '—';
-          const total = item?.total ?? item?.count ?? 0;
+          const total = item?.total ?? item?.value ?? item?.count ?? 0;
           const color = STATUS_COLORS[status] || 'primary';
           return (
             <Grid item xs={12} sm={6} md={4} lg={2} key={status} sx={{ minWidth: 0 }}>

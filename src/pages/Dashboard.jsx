@@ -74,12 +74,21 @@ const Dashboard = () => {
 
   const userRole = user?.roles?.[0]?.name;
   const userName = user?.name;
-  // `full-access` holders get the same all-data dashboard as Admin (the API
-  // returns the admin payload for them), so the role views below yield to it.
-  const isAdmin = userRole === "Admin" || hasPermission("full-access");
-  const isCloser = !isAdmin && userRole === "Closer";
-  const isLeadGen = !isAdmin && (userRole || "").toLowerCase() === "lead gen";
-  const isSalesLead = !isAdmin && (userRole || "").toLowerCase() === "sales lead";
+  const dashboardType = overview?.data?.dashboard?.type;
+  // Prefer the backend-authorized dashboard type. Role checks remain only as a
+  // compatibility fallback while an older API response is being served.
+  const isAdmin = dashboardType
+    ? dashboardType === "company"
+    : userRole === "Admin" || hasPermission("full-access");
+  const isCloser = dashboardType
+    ? dashboardType === "personal-closer"
+    : !isAdmin && userRole === "Closer";
+  const isLeadGen = dashboardType
+    ? dashboardType === "personal-sales"
+    : !isAdmin && (userRole || "").toLowerCase() === "lead gen";
+  const isSalesLead = dashboardType
+    ? dashboardType === "team-sales"
+    : !isAdmin && (userRole || "").toLowerCase() === "sales lead";
 
   const dashboardData = {
     overview: overview?.data ?? overview,
@@ -140,7 +149,7 @@ const Dashboard = () => {
           // { name: 'sales-pending', dbas_count: dbaCounts.sales_pending ?? 0 },
           // { name: 'complete', dbas_count: dbaCounts.complete ?? 0 },
         ];
-    const meetingsData = reports.meetings || {};
+    const meetingsData = reports.meeting_summary || reports.meetings || {};
     const taskSummary = raw?.taskSummary ?? reports?.taskSummary ?? {};
     const agentCallReport = reports.agentCallReport || {
       lead_gen_reports: [],
