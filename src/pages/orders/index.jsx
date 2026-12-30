@@ -7,8 +7,6 @@ import {
     Button,
     Card,
     CardContent,
-    Chip,
-    CircularProgress,
     Container,
     FormControl,
     IconButton,
@@ -17,14 +15,8 @@ import {
     ListItemText,
     Menu,
     MenuItem,
-    Paper,
     Select,
-    Table,
-    TableBody,
     TableCell,
-    TableContainer,
-    TableHead,
-    TablePagination,
     TableRow,
     TextField,
     Typography,
@@ -41,6 +33,8 @@ import { useNavigate } from "react-router-dom";
 import { ORDER_CREATE_PATH, ORDER_VIEW_PATH, INVOICES_CREATE_PATH } from "../../navigations/path";
 import ReceiptLongIcon from "@mui/icons-material/ReceiptLong";
 import { useGetOrdersQuery } from "../../store/api";
+import DataTable from "../../components/common/DataTable";
+import StatusBadge from "../../components/common/StatusBadge";
 
 const ORDER_STATUS_OPTIONS = [
     "unpaid",
@@ -100,8 +94,6 @@ const OrderList = () => {
 
     const total = extractPagination(data)?.total ?? 0;
     const loading = isLoading || isFetching;
-
-    const headCellSx = { fontWeight: 600, whiteSpace: "nowrap" };
 
     const handleOpenMenu = (e, row) => {
         e.stopPropagation();
@@ -223,118 +215,51 @@ const OrderList = () => {
 
                 <Card>
                     <CardContent sx={{ p: 0 }}>
-                        <TableContainer
-                            component={Paper}
-                            elevation={0}
-                            sx={{ overflowX: "auto" }}
-                        >
-                            <Table size="small">
-                                <TableHead>
-                                    <TableRow sx={{ backgroundColor: "grey.100" }}>
-                                        <TableCell sx={headCellSx}>Sr No.</TableCell>
-                                        <TableCell sx={headCellSx}>Lead Name</TableCell>
-                                        <TableCell sx={headCellSx}>Lead Email</TableCell>
-                                        <TableCell sx={headCellSx}>Brand</TableCell>
-                                        <TableCell sx={headCellSx}>Account descriptor</TableCell>
-                                        <TableCell sx={headCellSx}>Sale Type</TableCell>
-                                        <TableCell sx={headCellSx}>Amount</TableCell>
-                                        <TableCell sx={headCellSx}>Status</TableCell>
-                                        <TableCell sx={headCellSx}>City</TableCell>
-                                        <TableCell sx={headCellSx}>Created At</TableCell>
-                                        <TableCell
-                                            sx={{ ...headCellSx, textAlign: "center", width: 70 }}
-                                        >
-                                            Actions
-                                        </TableCell>
-                                    </TableRow>
-                                </TableHead>
-                                <TableBody>
-                                    {loading ? (
-                                        <TableRow>
-                                            <TableCell colSpan={11} align="center" sx={{ py: 4 }}>
-                                                <CircularProgress />
-                                            </TableCell>
-                                        </TableRow>
-                                    ) : rows.length === 0 ? (
-                                        <TableRow>
-                                            <TableCell colSpan={11} align="center" sx={{ py: 4 }}>
-                                                <Typography color="text.secondary">
-                                                    No orders found
-                                                </Typography>
-                                            </TableCell>
-                                        </TableRow>
-                                    ) : (
-                                        rows.map((row, index) => (
-                                            <TableRow key={row.id} hover>
-                                                <TableCell>
-                                                    {(page - 1) * perPage + index + 1}
-                                                </TableCell>
-
-                                                <TableCell>{row.lead?.name ?? "—"}</TableCell>
-                                                <TableCell>{row.lead?.email ?? "—"}</TableCell>
-
-                                                <TableCell>{row.brand?.name ?? "—"}</TableCell>
-                                                <TableCell>
-                                                    {row.account?.descriptor ??
-                                                        row.account?.name ??
-                                                        "—"}
-                                                </TableCell>
-
-                                                <TableCell>
-                                                    {row.sale_type
-                                                        ?.replace(/[-_]/g, " ")
-                                                        ?.replace(/\b\w/g, (c) => c.toUpperCase())}
-                                                </TableCell>
-
-                                                <TableCell>${row.amount}</TableCell>
-
-                                                <TableCell>
-                                                    <Chip
-                                                        size="small"
-                                                        label={row.status}
-                                                        color={
-                                                            row.status === "paid"
-                                                                ? "success"
-                                                                : row.status === "unpaid"
-                                                                    ? "warning"
-                                                                    : "default"
-                                                        }
-                                                    />
-                                                </TableCell>
-
-                                                <TableCell>{row.city}</TableCell>
-
-                                                <TableCell>{row.created_at}</TableCell>
-
-                                                <TableCell
-                                                    sx={{ textAlign: "center" }}
-                                                    onClick={(e) => e.stopPropagation()}
-                                                >
-                                                    <IconButton
-                                                        size="small"
-                                                        onClick={(e) => handleOpenMenu(e, row)}
-                                                    >
-                                                        <MoreVertIcon fontSize="small" />
-                                                    </IconButton>
-                                                </TableCell>
-                                            </TableRow>
-                                        ))
-                                    )}
-                                </TableBody>
-                            </Table>
-                        </TableContainer>
-                        {!loading && (
-                            <TablePagination
-                                component="div"
-                                count={total}
-                                page={page - 1}
-                                onPageChange={handleChangePage}
-                                rowsPerPage={perPage}
-                                onRowsPerPageChange={handleChangeRowsPerPage}
-                                rowsPerPageOptions={[5, 10, 25, 50]}
-                                labelRowsPerPage="Rows per page"
-                            />
-                        )}
+                        <DataTable
+                            columns={[
+                                { id: 'number', label: 'Sr No.' },
+                                { id: 'lead', label: 'Lead Name' },
+                                { id: 'email', label: 'Lead Email' },
+                                { id: 'brand', label: 'Brand' },
+                                { id: 'account', label: 'Account descriptor' },
+                                { id: 'saleType', label: 'Sale Type' },
+                                { id: 'amount', label: 'Amount' },
+                                { id: 'status', label: 'Status' },
+                                { id: 'city', label: 'City' },
+                                { id: 'created', label: 'Created At' },
+                                { id: 'actions', label: 'Actions', align: 'center', width: 70 },
+                            ]}
+                            rows={rows}
+                            loading={loading}
+                            emptyMessage="No orders found"
+                            minWidth={1250}
+                            pagination={{
+                                count: total,
+                                page: page - 1,
+                                rowsPerPage: perPage,
+                                onPageChange: handleChangePage,
+                                onRowsPerPageChange: handleChangeRowsPerPage,
+                            }}
+                            renderRow={(row, index) => (
+                                <TableRow key={row.id} hover>
+                                    <TableCell>{(page - 1) * perPage + index + 1}</TableCell>
+                                    <TableCell>{row.lead?.name ?? '—'}</TableCell>
+                                    <TableCell>{row.lead?.email ?? '—'}</TableCell>
+                                    <TableCell>{row.brand?.name ?? '—'}</TableCell>
+                                    <TableCell>{row.account?.descriptor ?? row.account?.name ?? '—'}</TableCell>
+                                    <TableCell>{statusLabel(row.sale_type)}</TableCell>
+                                    <TableCell>{row.amount != null ? `$${row.amount}` : '—'}</TableCell>
+                                    <TableCell><StatusBadge status={row.status} /></TableCell>
+                                    <TableCell>{row.city ?? '—'}</TableCell>
+                                    <TableCell sx={{ whiteSpace: 'nowrap' }}>{row.created_at ?? '—'}</TableCell>
+                                    <TableCell align="center">
+                                        <IconButton size="small" onClick={(e) => handleOpenMenu(e, row)} aria-label="Order actions">
+                                            <MoreVertIcon fontSize="small" />
+                                        </IconButton>
+                                    </TableCell>
+                                </TableRow>
+                            )}
+                        />
                     </CardContent>
                 </Card>
             </Container>

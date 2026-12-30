@@ -6,23 +6,15 @@ import {
   Typography,
   Card,
   CardContent,
-  Table,
-  TableBody,
   TableCell,
-  TableContainer,
-  TableHead,
   TableRow,
-  Paper,
-  TablePagination,
   IconButton,
   Menu,
   MenuItem,
   ListItemIcon,
   ListItemText,
-  CircularProgress,
   TextField,
   Button,
-  Chip,
 } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
@@ -35,6 +27,8 @@ import { extractPagination } from '../../utils/response';
 import { toast } from 'react-toastify';
 import { buildPaymentRelationParams, buildPaymentStatusFormData } from './paymentApiHelpers';
 import PaymentStatusChangeDialog from './PaymentStatusChangeDialog';
+import DataTable from '../../components/common/DataTable';
+import StatusBadge from '../../components/common/StatusBadge';
 import {
   getLeadNameDisplay,
   getLeadEmailDisplay,
@@ -148,20 +142,7 @@ const PaymentsList = () => {
     }
   };
 
-  const headCellSx = { fontWeight: 600, whiteSpace: 'nowrap' };
   const cellMono = { fontFamily: 'monospace', fontSize: '0.8125rem' };
-
-  const statusChipColor = (label) => {
-    const lower = String(label || '').toLowerCase();
-    if (['paid', 'completed', 'complete', 'approved', 'success'].some((x) => lower.includes(x))) {
-      return 'success';
-    }
-    if (['pending', 'processing', 'draft'].some((x) => lower.includes(x))) return 'warning';
-    if (['failed', 'cancelled', 'canceled', 'declined', 'error'].some((x) => lower.includes(x))) {
-      return 'error';
-    }
-    return 'default';
-  };
 
   return (
     <PageLayout>
@@ -199,103 +180,61 @@ const PaymentsList = () => {
 
         <Card>
           <CardContent sx={{ p: 0 }}>
-            <TableContainer component={Paper} elevation={0} sx={{ overflowX: 'auto' }}>
-              <Table size="small">
-                <TableHead>
-                  <TableRow sx={{ backgroundColor: 'grey.100' }}>
-                    <TableCell sx={headCellSx}>Name</TableCell>
-                    <TableCell sx={headCellSx}>Email</TableCell>
-                    <TableCell sx={headCellSx}>Phone</TableCell>
-                    <TableCell sx={headCellSx}>Brand</TableCell>
-                    <TableCell sx={headCellSx}>Account descriptor</TableCell>
-                    <TableCell sx={headCellSx}>Payment type</TableCell>
-                    <TableCell sx={headCellSx}>Gateway </TableCell>
-                    <TableCell sx={headCellSx}>Transaction ID</TableCell>
-                    <TableCell sx={headCellSx}>Amount</TableCell>
-                    <TableCell sx={headCellSx}>Time</TableCell>
-                    <TableCell sx={headCellSx}>Status</TableCell>
-                    <TableCell sx={headCellSx}>Client IP</TableCell>
-                    <TableCell sx={{ ...headCellSx, width: 72, textAlign: 'center' }}>Actions</TableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {loading ? (
-                    <TableRow>
-                      <TableCell colSpan={13} align="center" sx={{ py: 4 }}>
-                        <CircularProgress />
-                      </TableCell>
-                    </TableRow>
-                  ) : rows.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={13} align="center" sx={{ py: 4 }}>
-                        <Typography color="text.secondary">No payments found</Typography>
-                      </TableCell>
-                    </TableRow>
-                  ) : (
-                    rows.map((row) => {
-                      const statusLabel = getStatusDisplay(row);
-                      return (
-                        <TableRow
-                          key={row.id}
-                          hover
-                          onClick={() => {
-                            if (row.id) navigate(`/payments/view/${row.id}`);
-                          }}
-                          sx={{ cursor: row.id ? 'pointer' : 'default' }}
-                          aria-label="View payment"
-                        >
-                          <TableCell>{getLeadNameDisplay(row)}</TableCell>
-                          <TableCell sx={{ whiteSpace: 'nowrap' }}>
-                            {getLeadEmailDisplay(row)}
-                          </TableCell>
-                          <TableCell sx={{ whiteSpace: 'nowrap' }}>{getLeadPhoneDisplay(row)}</TableCell>
-                          <TableCell>{getBrandDisplay(row)}</TableCell>
-                          <TableCell>{getAccountDescriptorDisplay(row)}</TableCell>
-                          <TableCell>{getPaymentTypeLabel(row)}</TableCell>
-                          <TableCell sx={cellMono}>{getGatewayIdDisplay(row)}</TableCell>
-                          <TableCell sx={cellMono}>{getTransactionIdDisplay(row)}</TableCell>
-                          <TableCell>${getAmountDisplay(row)}</TableCell>
-                          <TableCell sx={{ whiteSpace: 'nowrap' }}>{getTimeDisplay(row)}</TableCell>
-                          <TableCell>
-                            <Chip
-                              size="small"
-                              label={statusLabel}
-                              color={statusChipColor(statusLabel)}
-                              sx={{ textTransform: 'capitalize' }}
-                            />
-                          </TableCell>
-                          <TableCell sx={cellMono}>{getClientIpDisplay(row)}</TableCell>
-                          <TableCell
-                            onClick={(e) => e.stopPropagation()}
-                            sx={{ textAlign: 'center' }}
-                          >
-                            <IconButton
-                              size="small"
-                              onClick={(e) => handleOpenMenu(e, row)}
-                              aria-label="Actions"
-                            >
-                              <MoreVertIcon fontSize="small" />
-                            </IconButton>
-                          </TableCell>
-                        </TableRow>
-                      );
-                    })
-                  )}
-                </TableBody>
-              </Table>
-            </TableContainer>
-            {!loading && (
-              <TablePagination
-                component="div"
-                count={pagination.total}
-                page={pagination.page - 1}
-                onPageChange={handleChangePage}
-                rowsPerPage={pagination.per_page}
-                onRowsPerPageChange={handleChangeRowsPerPage}
-                rowsPerPageOptions={[5, 10, 25, 50]}
-                labelRowsPerPage="Rows per page"
-              />
-            )}
+            <DataTable
+              columns={[
+                { id: 'name', label: 'Name' },
+                { id: 'email', label: 'Email' },
+                { id: 'phone', label: 'Phone' },
+                { id: 'brand', label: 'Brand' },
+                { id: 'account', label: 'Account descriptor' },
+                { id: 'type', label: 'Payment type' },
+                { id: 'gateway', label: 'Gateway' },
+                { id: 'transaction', label: 'Transaction ID' },
+                { id: 'amount', label: 'Amount' },
+                { id: 'time', label: 'Time' },
+                { id: 'status', label: 'Status' },
+                { id: 'ip', label: 'Client IP' },
+                { id: 'actions', label: 'Actions', align: 'center', width: 72 },
+              ]}
+              rows={rows}
+              loading={loading}
+              emptyMessage="No payments found"
+              minWidth={1600}
+              pagination={{
+                count: pagination.total,
+                page: pagination.page - 1,
+                rowsPerPage: pagination.per_page,
+                onPageChange: handleChangePage,
+                onRowsPerPageChange: handleChangeRowsPerPage,
+              }}
+              renderRow={(row) => (
+                <TableRow
+                  key={row.id}
+                  hover
+                  onClick={() => row.id && navigate(`/payments/view/${row.id}`)}
+                  sx={{ cursor: row.id ? 'pointer' : 'default' }}
+                  aria-label="View payment"
+                >
+                  <TableCell>{getLeadNameDisplay(row)}</TableCell>
+                  <TableCell sx={{ whiteSpace: 'nowrap' }}>{getLeadEmailDisplay(row)}</TableCell>
+                  <TableCell sx={{ whiteSpace: 'nowrap' }}>{getLeadPhoneDisplay(row)}</TableCell>
+                  <TableCell>{getBrandDisplay(row)}</TableCell>
+                  <TableCell>{getAccountDescriptorDisplay(row)}</TableCell>
+                  <TableCell>{getPaymentTypeLabel(row)}</TableCell>
+                  <TableCell sx={cellMono}>{getGatewayIdDisplay(row)}</TableCell>
+                  <TableCell sx={cellMono}>{getTransactionIdDisplay(row)}</TableCell>
+                  <TableCell>${getAmountDisplay(row)}</TableCell>
+                  <TableCell sx={{ whiteSpace: 'nowrap' }}>{getTimeDisplay(row)}</TableCell>
+                  <TableCell><StatusBadge status={getStatusDisplay(row)} /></TableCell>
+                  <TableCell sx={cellMono}>{getClientIpDisplay(row)}</TableCell>
+                  <TableCell onClick={(e) => e.stopPropagation()} align="center">
+                    <IconButton size="small" onClick={(e) => handleOpenMenu(e, row)} aria-label="Payment actions">
+                      <MoreVertIcon fontSize="small" />
+                    </IconButton>
+                  </TableCell>
+                </TableRow>
+              )}
+            />
           </CardContent>
         </Card>
       </Container>

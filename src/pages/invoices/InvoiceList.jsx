@@ -7,14 +7,8 @@ import {
   Button,
   Card,
   CardContent,
-  Table,
-  TableBody,
   TableCell,
-  TableContainer,
-  TableHead,
   TableRow,
-  Paper,
-  TablePagination,
   IconButton,
   Menu,
   MenuItem,
@@ -22,7 +16,6 @@ import {
   ListItemText,
   CircularProgress,
   TextField,
-  Chip,
   Tooltip,
 } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
@@ -43,6 +36,9 @@ import { toast } from 'react-toastify';
 import Can from '../../components/permissions/Can';
 import { SweetAlert } from '../../utils/sweetAlert';
 import { buildInvoiceRelationParams } from './invoiceApiHelpers';
+import DataTable from '../../components/common/DataTable';
+import StatusBadge from '../../components/common/StatusBadge';
+import { useAuth } from '../../hooks/useAuth';
 import {
   extractInvoiceLeadServiceNames,
   getInvoiceAmountValue,
@@ -130,6 +126,7 @@ const statusLabel = (row) => getInvoiceStatusName(row) || '—';
 
 const InvoiceList = () => {
   const navigate = useNavigate();
+  const { hasPermission } = useAuth();
   const { params: drilldownParams } = useDashboardDrilldown();
   const [pagination, setPagination] = useState({ page: 1, per_page: 10, total: 0 });
   const [search, setSearch] = useState('');
@@ -158,6 +155,20 @@ const InvoiceList = () => {
       data?.data?.list ?? data?.list ?? (Array.isArray(data?.data) ? data.data : []);
     return Array.isArray(list) ? list : [];
   }, [data]);
+
+  const showPaymentAccount = hasPermission('payment-account-list');
+  const tableColumns = useMemo(() => [
+    { id: 'author', label: 'Author' },
+    { id: 'lead', label: 'Lead name' },
+    { id: 'amount', label: 'Amount' },
+    { id: 'brand', label: 'Brand' },
+    ...(showPaymentAccount ? [{ id: 'account', label: 'Payment Account' }] : []),
+    { id: 'services', label: 'Services' },
+    { id: 'status', label: 'Status' },
+    { id: 'paymentType', label: 'Payment type' },
+    { id: 'url', label: 'Invoice URL', align: 'center', width: 100 },
+    { id: 'actions', label: 'Actions', align: 'center', width: 72 },
+  ], [showPaymentAccount]);
 
   useEffect(() => {
     if (!data) return;
@@ -267,14 +278,6 @@ const InvoiceList = () => {
     }
   };
 
-  const chipColor = (label) => {
-    const lower = String(label || '').toLowerCase();
-    if (['paid', 'completed', 'complete', 'approved'].some((x) => lower.includes(x))) return 'success';
-    if (['pending', 'draft', 'sent'].some((x) => lower.includes(x))) return 'warning';
-    if (['failed', 'cancelled', 'canceled', 'declined'].some((x) => lower.includes(x))) return 'error';
-    return 'default';
-  };
-
   return (
     <PageLayout>
       <Container maxWidth="xl" sx={{ py: 4 }}>
@@ -323,144 +326,60 @@ const InvoiceList = () => {
 
         <Card>
           <CardContent sx={{ p: 0 }}>
-            <TableContainer component={Paper} elevation={0}>
-              <Table>
-                <TableHead>
-                  <TableRow sx={{ backgroundColor: 'grey.100' }}>
-                    <TableCell sx={{ fontWeight: 600 }}>Author</TableCell>
-                    <TableCell sx={{ fontWeight: 600 }}>Lead name</TableCell>
-                    {/* <TableCell sx={{ fontWeight: 600 }}>Invoice ID</TableCell> */}
-                    <TableCell sx={{ fontWeight: 600 }}>Amount</TableCell>
-                    <TableCell sx={{ fontWeight: 600 }}>Brand </TableCell>
-                    <Can permission="payment-account-list">
-                      <TableCell sx={{ fontWeight: 600 }}>Payment Account</TableCell>
-                    </Can>
-                    <TableCell sx={{ fontWeight: 600 }}>Services</TableCell>
-                    <TableCell sx={{ fontWeight: 600 }}>Status</TableCell>
-                    <TableCell sx={{ fontWeight: 600 }}>Payment type</TableCell>
-                    <TableCell sx={{ fontWeight: 600, width: 100, textAlign: 'center' }}>Invoice URL</TableCell>
-                    <TableCell sx={{ fontWeight: 600, width: 72, textAlign: 'center' }}>Actions</TableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {loading ? (
-                    <TableRow>
-                      <TableCell colSpan={11} align="center" sx={{ py: 4 }}>
-                        <CircularProgress />
-                      </TableCell>
-                    </TableRow>
-                  ) : rows.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={11} align="center" sx={{ py: 4 }}>
-                        <Typography color="text.secondary">No invoices found</Typography>
-                      </TableCell>
-                    </TableRow>
-                  ) : (
-                    rows.map((row) => (
-                      <TableRow
-                        key={row.id}
-                        hover
-                        onClick={() => {
-                          if (row.id) navigate(`/invoices/view/${row.id}`);
-                        }}
-                        sx={{ cursor: row.id ? 'pointer' : 'default' }}
-                        aria-label="View invoice"
-                      >
-                        <TableCell>{row.author?.name ?? row.user?.name ?? '—'}</TableCell>
-                        <TableCell>{row?.order?.lead?.name ?? '—'}</TableCell>
-                        {/* <TableCell sx={{ fontFamily: 'monospace', fontSize: '0.875rem' }}>
-                          {displayInvoiceId(row)}
-                        </TableCell> */}
-                        <TableCell>{formatMoney(getInvoiceAmountValue(row), row.currency)}</TableCell>
-                        <TableCell sx={{ whiteSpace: 'nowrap' }}>
-                          {row.brand?.name ?? '—'}
-                        </TableCell>
-                        <Can permission="payment-account-list">
-                          <TableCell sx={{ whiteSpace: 'nowrap' }}>
-                            {row.account?.name ?? '—'}
-                          </TableCell>
-                        </Can>
-                        <TableCell sx={{ minWidth: 200, verticalAlign: 'top' }}>
-                          <InvoiceServicesCell row={row} />
-                        </TableCell>
-                        <TableCell>
-                          <Chip
-                            size="small"
-                            label={statusLabel(row)}
-                            color={chipColor(statusLabel(row))}
-                            sx={{ textTransform: 'capitalize' }}
-                          />
-                        </TableCell>
-                        <TableCell>{getInvoicePaymentTypeLabel(row)}</TableCell>
-                        <TableCell
-                          onClick={(e) => e.stopPropagation()}
-                          sx={{ textAlign: 'center', width: 100 }}
-                        >
-                          {!isInvoicePaymentTypeCard(row) ? (
-                            <Typography color="text.secondary" variant="body2" component="span">
-                              Nil
-                            </Typography>
-                          ) : (
-                            <Can permission="invoice-view">
-                              <Tooltip
-                                title={
-                                  getInvoiceShareUrl(row)?.trim()
-                                    ? 'Copy invoice URL'
-                                    : 'No URL for this invoice'
-                                }
-                                placement="top"
-                                enterDelay={400}
-                              >
-                                <span>
-                                  <IconButton
-                                    size="small"
-                                    onClick={(e) => copyInvoiceUrlFromRow(e, row)}
-                                    disabled={!canCopyInvoiceUrl(row)}
-                                    aria-label="Copy invoice URL"
-                                    color="primary"
-                                  >
-                                    <ContentCopyIcon fontSize="small" />
-                                  </IconButton>
-                                </span>
-                              </Tooltip>
-                            </Can>
-                          )}
-                        </TableCell>
-                        <TableCell
-                          onClick={(e) => e.stopPropagation()}
-                          sx={{ textAlign: 'center' }}
-                        >
-                          <IconButton
-                            size="small"
-                            onClick={(e) => handleOpenMenu(e, row)}
-                            disabled={actionLoadingId === row.id}
-                            aria-label="Actions"
-                          >
-                            {actionLoadingId === row.id ? (
-                              <CircularProgress size={20} />
-                            ) : (
-                              <MoreVertIcon />
-                            )}
-                          </IconButton>
-                        </TableCell>
-                      </TableRow>
-                    ))
+            <DataTable
+              columns={tableColumns}
+              rows={rows}
+              loading={loading}
+              emptyMessage="No invoices found"
+              minWidth={1250}
+              pagination={{
+                count: pagination.total,
+                page: pagination.page - 1,
+                rowsPerPage: pagination.per_page,
+                onPageChange: handleChangePage,
+                onRowsPerPageChange: handleChangeRowsPerPage,
+              }}
+              renderRow={(row) => (
+                <TableRow
+                  key={row.id}
+                  hover
+                  onClick={() => row.id && navigate(`/invoices/view/${row.id}`)}
+                  sx={{ cursor: row.id ? 'pointer' : 'default' }}
+                  aria-label="View invoice"
+                >
+                  <TableCell>{row.author?.name ?? row.user?.name ?? '—'}</TableCell>
+                  <TableCell>{row.order?.lead?.name ?? '—'}</TableCell>
+                  <TableCell sx={{ whiteSpace: 'nowrap' }}>{formatMoney(getInvoiceAmountValue(row), row.currency)}</TableCell>
+                  <TableCell sx={{ whiteSpace: 'nowrap' }}>{row.brand?.name ?? '—'}</TableCell>
+                  {showPaymentAccount && (
+                    <TableCell sx={{ whiteSpace: 'nowrap' }}>{row.account?.name ?? '—'}</TableCell>
                   )}
-                </TableBody>
-              </Table>
-            </TableContainer>
-            {!loading && (
-              <TablePagination
-                component="div"
-                count={pagination.total}
-                page={pagination.page - 1}
-                onPageChange={handleChangePage}
-                rowsPerPage={pagination.per_page}
-                onRowsPerPageChange={handleChangeRowsPerPage}
-                rowsPerPageOptions={[5, 10, 25, 50]}
-                labelRowsPerPage="Rows per page"
-              />
-            )}
+                  <TableCell sx={{ minWidth: 200, verticalAlign: 'top' }}><InvoiceServicesCell row={row} /></TableCell>
+                  <TableCell><StatusBadge status={statusLabel(row)} /></TableCell>
+                  <TableCell>{getInvoicePaymentTypeLabel(row)}</TableCell>
+                  <TableCell onClick={(e) => e.stopPropagation()} align="center" width={100}>
+                    {!isInvoicePaymentTypeCard(row) ? (
+                      <Typography color="text.secondary" variant="body2" component="span">Nil</Typography>
+                    ) : (
+                      <Can permission="invoice-view">
+                        <Tooltip title={getInvoiceShareUrl(row)?.trim() ? 'Copy invoice URL' : 'No URL for this invoice'} placement="top" enterDelay={400}>
+                          <span>
+                            <IconButton size="small" onClick={(e) => copyInvoiceUrlFromRow(e, row)} disabled={!canCopyInvoiceUrl(row)} aria-label="Copy invoice URL" color="primary">
+                              <ContentCopyIcon fontSize="small" />
+                            </IconButton>
+                          </span>
+                        </Tooltip>
+                      </Can>
+                    )}
+                  </TableCell>
+                  <TableCell onClick={(e) => e.stopPropagation()} align="center">
+                    <IconButton size="small" onClick={(e) => handleOpenMenu(e, row)} disabled={actionLoadingId === row.id} aria-label="Invoice actions">
+                      {actionLoadingId === row.id ? <CircularProgress size={20} /> : <MoreVertIcon />}
+                    </IconButton>
+                  </TableCell>
+                </TableRow>
+              )}
+            />
           </CardContent>
         </Card>
       </Container>

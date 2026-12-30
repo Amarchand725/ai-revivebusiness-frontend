@@ -5,7 +5,6 @@ import {
   Grid,
   Typography,
   Chip,
-  Divider,
   Link,
   Table,
   TableBody,
@@ -226,8 +225,6 @@ export const invoiceStatusChip = (inv) => {
 export default function InvoiceDetailContent({ inv, onViewPayment }) {
   if (!inv) return null;
 
-  const invoiceRef = inv.id ?? '—';
-
   const sym = inv.currency?.symbol || inv.currency?.code || '$';
   const formatSubAmount = (val) =>
     val != null && val !== '' ? `${sym} ${val}`.trim() : null;
@@ -244,13 +241,6 @@ export default function InvoiceDetailContent({ inv, onViewPayment }) {
 
   return (
     <>
-      <Typography variant="subtitle2" color="text.secondary" gutterBottom>
-        Reference
-      </Typography>
-      <Typography variant="h6" sx={{ mb: 2, fontFamily: 'monospace' }}>
-        {invoiceRef}
-      </Typography>
-      <Divider sx={{ my: 2 }} />
       <Grid container spacing={2}>
         {labelRow('Author', inv.author?.name ?? inv.user?.name)}
         {labelRow('Lead', leadName)}

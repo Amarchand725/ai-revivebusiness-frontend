@@ -7,14 +7,8 @@ import {
   Button,
   Card,
   CardContent,
-  Table,
-  TableBody,
   TableCell,
-  TableContainer,
-  TableHead,
   TableRow,
-  Paper,
-  TablePagination,
   IconButton,
   Menu,
   MenuItem,
@@ -38,6 +32,8 @@ import { extractPagination } from '../../utils/response';
 import { toast } from 'react-toastify';
 import { SweetAlert } from '../../utils/sweetAlert';
 import { buildCompanyRelationParams, resolveCompanyLogoUrl } from './companyApiHelpers';
+import DataTable from '../../components/common/DataTable';
+import StatusBadge from '../../components/common/StatusBadge';
 
 const statusLabel = (row) => row?.status?.name ?? row?.status?.label ?? row?.status_name ?? '—';
 
@@ -148,8 +144,6 @@ const CompanyList = () => {
     }
   };
 
-  const colCount = 10;
-
   return (
     <PageLayout>
       <Container maxWidth="xl" sx={{ py: 4 }}>
@@ -193,111 +187,59 @@ const CompanyList = () => {
 
         <Card>
           <CardContent sx={{ p: 0 }}>
-            <TableContainer component={Paper} elevation={0} sx={{ overflowX: 'auto' }}>
-              <Table size="small" stickyHeader>
-                <TableHead>
-                  <TableRow sx={{ backgroundColor: 'grey.100' }}>
-                    <TableCell sx={{ fontWeight: 600, whiteSpace: 'nowrap' }}>Status</TableCell>
-                    <TableCell sx={{ fontWeight: 600, whiteSpace: 'nowrap' }}>Currency</TableCell>
-                    <TableCell sx={{ fontWeight: 600 }}>Name</TableCell>
-                    <TableCell sx={{ fontWeight: 600 }}>Slug</TableCell>
-                    <TableCell sx={{ fontWeight: 600 }}>Logo</TableCell>
-                    <TableCell sx={{ fontWeight: 600 }}>Email</TableCell>
-                    <TableCell sx={{ fontWeight: 600 }}>Email forward</TableCell>
-                    <TableCell sx={{ fontWeight: 600 }}>Address</TableCell>
-                    <TableCell sx={{ fontWeight: 600 }}>Invoice URL</TableCell>
-                    <TableCell sx={{ fontWeight: 600, width: 72, textAlign: 'center' }}>Actions</TableCell>
+            <DataTable
+              columns={[
+                { id: 'status', label: 'Status' },
+                { id: 'currency', label: 'Currency' },
+                { id: 'name', label: 'Name' },
+                { id: 'slug', label: 'Slug' },
+                { id: 'logo', label: 'Logo' },
+                { id: 'email', label: 'Email' },
+                { id: 'forward', label: 'Email forward' },
+                { id: 'address', label: 'Address' },
+                { id: 'invoiceUrl', label: 'Invoice URL' },
+                { id: 'actions', label: 'Actions', align: 'center', width: 72 },
+              ]}
+              rows={rows}
+              loading={loading}
+              emptyMessage="No companies found"
+              minWidth={1350}
+              pagination={{
+                count: pagination.total,
+                page: pagination.page - 1,
+                rowsPerPage: pagination.per_page,
+                onPageChange: handleChangePage,
+                onRowsPerPageChange: handleChangeRowsPerPage,
+              }}
+              renderRow={(row) => {
+                const logoSrc = resolveCompanyLogoUrl(row.logo);
+                return (
+                  <TableRow
+                    key={row.id}
+                    hover
+                    onClick={() => row.id && navigate(`/companies/view/${row.id}`)}
+                    sx={{ cursor: row.id ? 'pointer' : 'default' }}
+                  >
+                    <TableCell><StatusBadge status={statusLabel(row)} /></TableCell>
+                    <TableCell>{currencyLabel(row)}</TableCell>
+                    <TableCell sx={{ maxWidth: 200 }}>
+                      <Tooltip title={row.name ?? ''}><Typography variant="body2" noWrap>{row.name ?? '—'}</Typography></Tooltip>
+                    </TableCell>
+                    <TableCell sx={{ whiteSpace: 'nowrap' }}>{row.slug ?? '—'}</TableCell>
+                    <TableCell>{logoSrc ? <Avatar src={logoSrc} variant="rounded" sx={{ width: 40, height: 40 }} /> : '—'}</TableCell>
+                    <TableCell sx={{ maxWidth: 180 }}><Typography variant="body2" noWrap title={row.email}>{ellipsize(row.email, 28)}</Typography></TableCell>
+                    <TableCell sx={{ maxWidth: 180 }}><Typography variant="body2" noWrap title={row.email_forward}>{ellipsize(row.email_forward, 28)}</Typography></TableCell>
+                    <TableCell sx={{ maxWidth: 220 }}><Typography variant="body2" noWrap title={row.address}>{ellipsize(row.address, 40)}</Typography></TableCell>
+                    <TableCell sx={{ maxWidth: 200 }}><Typography variant="body2" noWrap title={row.invoice_url}>{ellipsize(row.invoice_url, 36)}</Typography></TableCell>
+                    <TableCell onClick={(e) => e.stopPropagation()} align="center">
+                      <IconButton size="small" onClick={(e) => handleOpenMenu(e, row)} disabled={actionLoadingId === row.id} aria-label="Company actions">
+                        {actionLoadingId === row.id ? <CircularProgress size={20} /> : <MoreVertIcon />}
+                      </IconButton>
+                    </TableCell>
                   </TableRow>
-                </TableHead>
-                <TableBody>
-                  {loading ? (
-                    <TableRow>
-                      <TableCell colSpan={colCount} align="center" sx={{ py: 4 }}>
-                        <CircularProgress />
-                      </TableCell>
-                    </TableRow>
-                  ) : rows.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={colCount} align="center" sx={{ py: 4 }}>
-                        <Typography color="text.secondary">No companies found</Typography>
-                      </TableCell>
-                    </TableRow>
-                  ) : (
-                    rows.map((row) => {
-                      const logoSrc = resolveCompanyLogoUrl(row.logo);
-                      return (
-                        <TableRow
-                          key={row.id}
-                          hover
-                          onClick={() => row.id && navigate(`/companies/view/${row.id}`)}
-                          sx={{ cursor: row.id ? 'pointer' : 'default' }}
-                        >
-                          <TableCell>{statusLabel(row)}</TableCell>
-                          <TableCell>{currencyLabel(row)}</TableCell>
-                          <TableCell sx={{ maxWidth: 200 }}>
-                            <Tooltip title={row.name ?? ''}>
-                              <Typography variant="body2" noWrap>
-                                {row.name ?? '—'}
-                              </Typography>
-                            </Tooltip>
-                          </TableCell>
-                          <TableCell sx={{ whiteSpace: 'nowrap' }}>{row.slug ?? '—'}</TableCell>
-                          <TableCell>
-                            {logoSrc ? (
-                              <Avatar src={logoSrc} variant="rounded" sx={{ width: 40, height: 40 }} />
-                            ) : (
-                              '—'
-                            )}
-                          </TableCell>
-                          <TableCell sx={{ maxWidth: 180 }}>
-                            <Typography variant="body2" noWrap title={row.email}>
-                              {ellipsize(row.email, 28)}
-                            </Typography>
-                          </TableCell>
-                          <TableCell sx={{ maxWidth: 180 }}>
-                            <Typography variant="body2" noWrap title={row.email_forward}>
-                              {ellipsize(row.email_forward, 28)}
-                            </Typography>
-                          </TableCell>
-                          <TableCell sx={{ maxWidth: 220 }}>
-                            <Typography variant="body2" noWrap title={row.address}>
-                              {ellipsize(row.address, 40)}
-                            </Typography>
-                          </TableCell>
-                          <TableCell sx={{ maxWidth: 200 }}>
-                            <Typography variant="body2" noWrap title={row.invoice_url}>
-                              {ellipsize(row.invoice_url, 36)}
-                            </Typography>
-                          </TableCell>
-                          <TableCell onClick={(e) => e.stopPropagation()} sx={{ textAlign: 'center' }}>
-                            <IconButton
-                              size="small"
-                              onClick={(e) => handleOpenMenu(e, row)}
-                              disabled={actionLoadingId === row.id}
-                              aria-label="Actions"
-                            >
-                              {actionLoadingId === row.id ? <CircularProgress size={20} /> : <MoreVertIcon />}
-                            </IconButton>
-                          </TableCell>
-                        </TableRow>
-                      );
-                    })
-                  )}
-                </TableBody>
-              </Table>
-            </TableContainer>
-            {!loading && (
-              <TablePagination
-                component="div"
-                count={pagination.total}
-                page={pagination.page - 1}
-                onPageChange={handleChangePage}
-                rowsPerPage={pagination.per_page}
-                onRowsPerPageChange={handleChangeRowsPerPage}
-                rowsPerPageOptions={[5, 10, 25, 50]}
-                labelRowsPerPage="Rows per page"
-              />
-            )}
+                );
+              }}
+            />
           </CardContent>
         </Card>
       </Container>
