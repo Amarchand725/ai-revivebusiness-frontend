@@ -1,0 +1,13 @@
+:root {
+  --app-primary: #154a8a;
+  --app-primary-dark: #0d3568;
+  --app-primary-light: #5c6bc0;
+  --app-secondary: #3949ab;
+  --app-accent: #ff8c42;
+  --app-gradient: linear-gradient(90deg, #154a8a 0%, #3949ab 50%, #5c6bc0 100%);
+}
+
+/* SweetAlert2 default z-index (~1060) sits below Quick Notes / MUI layers (~1299+). */
+.swal2-container {
+  z-index: 10000 !important;
+}

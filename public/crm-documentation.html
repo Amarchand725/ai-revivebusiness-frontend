@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RevivePay CRM — Documentation</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+      line-height: 1.6;
+      color: #1a1a1a;
+      background: #fafafa;
+    }
+    #content {
+      background: #fff;
+      padding: 28px 32px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.08);
+    }
+    h1 { font-size: 1.75rem; border-bottom: 1px solid #e0e0e0; padding-bottom: 12px; margin-top: 0; }
+    h2 { font-size: 1.25rem; margin-top: 1.75em; color: #0a3d62; }
+    h3 { font-size: 1.05rem; margin-top: 1.25em; }
+    table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.95rem; }
+    th, td { border: 1px solid #ddd; padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: #f0f4f8; font-weight: 600; }
+    code { background: #f4f4f4; padding: 2px 6px; border-radius: 4px; font-size: 0.88em; }
+    pre { background: #f4f4f4; padding: 14px 16px; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; line-height: 1.45; }
+    pre code { background: none; padding: 0; }
+    hr { border: none; border-top: 1px solid #e8e8e8; margin: 2rem 0; }
+    a { color: #1565c0; }
+    .loading { color: #666; }
+    .error { color: #c62828; background: #ffebee; padding: 16px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div id="content"><p class="loading">Loading documentation…</p></div>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script>
+    (function () {
+      var el = document.getElementById('content');
+      fetch('/crm-documentation.md')
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status + ' — file missing?');
+          return r.text();
+        })
+        .then(function (text) {
+          el.innerHTML = marked.parse(text);
+        })
+        .catch(function (e) {
+          el.innerHTML =
+            '<div class="error"><strong>Could not load documentation.</strong><p>' +
+            (e && e.message ? e.message : String(e)) +
+            '</p><p>Make sure you:</p><ul><li>Run <code>npm start</code> and open this page from the dev server (not as a <code>file://</code> link).</li><li>Run <code>npm run docs:sync</code> so <code>public/crm-documentation.md</code> exists.</li></ul></div>';
+        });
+    })();
+  </script>
+</body>
+</html>
