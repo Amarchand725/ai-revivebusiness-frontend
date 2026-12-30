@@ -22,6 +22,8 @@ import {
     CircularProgress,
     Menu as DropdownMenu,
     MenuItem,
+    ListItemIcon,
+    ListItemText,
     // FormControl,
     // InputLabel,
     // Select,
@@ -32,9 +34,14 @@ import {
 } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import {
-    // Visibility as ViewIcon,
-    // Edit as EditIcon,
     MoreVert as MoreVertIcon,
+    VisibilityOutlined as ViewIcon,
+    EditOutlined as EditIcon,
+    SyncAltOutlined as StatusIcon,
+    PrecisionManufacturingOutlined as EquipmentIcon,
+    AddCircleOutline as AddEquipmentIcon,
+    PersonAddAltOutlined as AssignIcon,
+    DeleteOutline as DeleteIcon,
     Search as SearchIcon,
     Clear as ClearIcon
 } from '@mui/icons-material';
@@ -611,7 +618,8 @@ const MerchantList = () => {
                             handleView(selectedDba);
                             setAnchorEl(null);
                         }}>
-                            View
+                            <ListItemIcon><ViewIcon fontSize="small" /></ListItemIcon>
+                            <ListItemText>View</ListItemText>
                         </MenuItem>
                     </Can>
 
@@ -620,7 +628,8 @@ const MerchantList = () => {
                             handleEdit(selectedDba);
                             setAnchorEl(null);
                         }}>
-                            Edit
+                            <ListItemIcon><EditIcon fontSize="small" /></ListItemIcon>
+                            <ListItemText>Edit</ListItemText>
                         </MenuItem>
                     </Can>
 
@@ -629,7 +638,8 @@ const MerchantList = () => {
                             handleOpenStatusDialog(selectedDba);
                             setAnchorEl(null);
                         }}>
-                            Change Status
+                            <ListItemIcon><StatusIcon fontSize="small" /></ListItemIcon>
+                            <ListItemText>Change Status</ListItemText>
                         </MenuItem>
                     </Can>
 
@@ -641,7 +651,8 @@ const MerchantList = () => {
                                 setAnchorEl(null);
                             }}
                         >
-                            View Equipment
+                            <ListItemIcon><EquipmentIcon fontSize="small" /></ListItemIcon>
+                            <ListItemText>View Equipment</ListItemText>
                         </MenuItem>
                     </Can>
 
@@ -650,7 +661,8 @@ const MerchantList = () => {
                             handleOpenAddEquipment(selectedDba);
                             setAnchorEl(null);
                         }}>
-                            Add New Equipment
+                            <ListItemIcon><AddEquipmentIcon fontSize="small" /></ListItemIcon>
+                            <ListItemText>Add New Equipment</ListItemText>
                         </MenuItem>
                     </Can>
 
@@ -662,7 +674,8 @@ const MerchantList = () => {
                             setOpenAssignDialog(true);
                             setAnchorEl(null);
                         }}>
-                            Assign DBA to User
+                            <ListItemIcon><AssignIcon fontSize="small" /></ListItemIcon>
+                            <ListItemText>Assign DBA to User</ListItemText>
                         </MenuItem>
                     </Can>
 
@@ -670,8 +683,9 @@ const MerchantList = () => {
                         <MenuItem onClick={() => {
                             handleDelete(selectedDba);
                             setAnchorEl(null);
-                        }}>
-                            Delete
+                        }} sx={{ color: 'error.main' }}>
+                            <ListItemIcon sx={{ color: 'error.main' }}><DeleteIcon fontSize="small" /></ListItemIcon>
+                            <ListItemText>Delete</ListItemText>
                         </MenuItem>
                     </Can>
 

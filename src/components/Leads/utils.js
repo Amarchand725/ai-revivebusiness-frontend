@@ -37,6 +37,8 @@ export const LEADS_LIST_RELATIONS = [
 /** Relations for GET /leads/:id (edit / view form hydration) */
 export const LEAD_DETAIL_RELATIONS = [
   ...LEADS_LIST_RELATIONS,
+  'lastStatusLog.author',
+  'lastStatusLog.meeting',
   'source',
   'country',
   'dba',

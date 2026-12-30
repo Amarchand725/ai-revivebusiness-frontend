@@ -1,0 +1,206 @@
+
+> revivepay-dashboard-frontend@0.1.0 test
+> react-scripts test --watchAll=false --runInBand src/components/common/DataTable.test.js
+
+(node:7332) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `Kimi --trace-deprecation ...` to show where the warning was created)
+  console.log
+    INVALID SELECTOR: .css-1qgma8u-MuiButtonBase-root-MuiTableSortLabel-root::-moz-focus-inner
+
+      at forEach (src/components/common/DataTable.test.js:84:27)
+          at Array.forEach (<anonymous>)
+          at Array.forEach (<anonymous>)
+
+  console.log
+    INVALID SELECTOR: .css-u44ztt-MuiButtonBase-root-MuiButton-root::-moz-focus-inner
+
+      at forEach (src/components/common/DataTable.test.js:84:27)
+          at Array.forEach (<anonymous>)
+          at Array.forEach (<anonymous>)
+
+  console.log
+    INVALID SELECTOR: .css-7h5trb-MuiButtonBase-root-MuiIconButton-root::-moz-focus-inner
+
+      at forEach (src/components/common/DataTable.test.js:84:27)
+          at Array.forEach (<anonymous>)
+          at Array.forEach (<anonymous>)
+
+  console.error
+    Error: Uncaught [TypeError: Failed to execute 'contains' on 'Node': parameter 1 is not of type 'Node'.]
+        at reportException (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\jsdom\lib\jsdom\living\helpers\runtime-script-errors.js:66:24)
+        at innerInvokeEventListeners (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:341:9)
+        at invokeEventListeners (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:274:3)
+        at HTMLUnknownElementImpl._dispatch (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:221:9)
+        at HTMLUnknownElementImpl.dispatchEvent (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\jsdom\lib\jsdom\living\events\EventTarget-impl.js:94:17)
+        at HTMLUnknownElement.dispatchEvent (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\jsdom\lib\jsdom\living\generated\EventTarget.js:231:34)
+        at Object.invokeGuardedCallbackDev (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react-dom\cjs\react-dom.development.js:4213:16)
+        at invokeGuardedCallback (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react-dom\cjs\react-dom.development.js:4277:31)
+        at reportUncaughtErrorInDEV (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react-dom\cjs\react-dom.development.js:22877:5)
+        at captureCommitPhaseError (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react-dom\cjs\react-dom.development.js:27165:5)
+        at commitLayoutMountEffects_complete (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react-dom\cjs\react-dom.development.js:24729:9)
+        at commitLayoutEffects_begin (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react-dom\cjs\react-dom.development.js:24713:7)
+        at commitLayoutEffects (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react-dom\cjs\react-dom.development.js:24651:3)
+        at commitRootImpl (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react-dom\cjs\react-dom.development.js:26862:5)
+        at commitRoot (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react-dom\cjs\react-dom.development.js:26721:5)
+        at performSyncWorkOnRoot (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react-dom\cjs\react-dom.development.js:26156:3)
+        at flushSyncCallbacks (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react-dom\cjs\react-dom.development.js:12042:22)
+        at flushActQueue (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react\cjs\react.development.js:2667:24)
+        at recursivelyFlushAsyncActWork (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react\cjs\react.development.js:2633:9)
+        at C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react\cjs\react.development.js:2545:15 TypeError: Failed to execute 'contains' on 'Node': parameter 1 is not of type 'Node'.
+        at Object.exports.convert (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\jsdom\lib\jsdom\living\generated\Node.js:25:9)
+        at HTMLBodyElement.contains (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\jsdom\lib\jsdom\living\generated\Node.js:253:28)
+        at Array.Resolver (eval at compile (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\nwsapi\src\nwsapi.js:1021:17), <anonymous>:3:67)
+        at match_assert (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\nwsapi\src\nwsapi.js:1736:13)
+        at Object._matches [as match] (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\nwsapi\src\nwsapi.js:1813:14)
+        at exports.matchesDontThrow (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\jsdom\lib\jsdom\living\helpers\selectors.js:29:36)
+        at matches (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\jsdom\lib\jsdom\living\helpers\style-rules.js:50:10)
+        at C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\jsdom\lib\jsdom\living\helpers\style-rules.js:35:18
+        at Array.forEach (<anonymous>)
+        at handleSheet (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\jsdom\lib\jsdom\living\helpers\style-rules.js:26:13)
+        at Array.forEach (<anonymous>)
+        at exports.forEachMatchingSheetRuleOfElement (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\jsdom\lib\jsdom\living\helpers\style-rules.js:46:11)
+        at Window.getComputedStyle (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\jsdom\lib\jsdom\browser\Window.js:802:5)
+        at getPaddingRight (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@mui\material\node\Modal\ModalManager.js:25:61)
+        at handleContainer (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@mui\material\node\Modal\ModalManager.js:70:41)
+        at ModalManager.mount (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@mui\material\node\Modal\ModalManager.js:180:31)
+        at handleMounted (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@mui\material\node\Modal\useModal.js:70:13)
+        at C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@mui\material\node\Modal\useModal.js:95:7
+        at C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@mui\utils\useEventCallback\useEventCallback.js:25:19
+        at setRef (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@mui\utils\setRef\setRef.js:22:5)
+        at C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@mui\material\node\Portal\Portal.js:47:34
+        at commitHookEffectListMount (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react-dom\cjs\react-dom.development.js:23189:26)
+        at commitLayoutEffectOnFiber (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react-dom\cjs\react-dom.development.js:23312:15)
+        at commitLayoutMountEffects_complete (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react-dom\cjs\react-dom.development.js:24727:9)
+        at commitLayoutEffects_begin (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react-dom\cjs\react-dom.development.js:24713:7)
+        at commitLayoutEffects (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react-dom\cjs\react-dom.development.js:24651:3)
+        at commitRootImpl (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react-dom\cjs\react-dom.development.js:26862:5)
+        at commitRoot (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react-dom\cjs\react-dom.development.js:26721:5)
+        at performSyncWorkOnRoot (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react-dom\cjs\react-dom.development.js:26156:3)
+        at flushSyncCallbacks (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react-dom\cjs\react-dom.development.js:12042:22)
+        at flushActQueue (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react\cjs\react.development.js:2667:24)
+        at recursivelyFlushAsyncActWork (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react\cjs\react.development.js:2633:9)
+        at C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\react\cjs\react.development.js:2545:15
+
+      at VirtualConsole.<anonymous> (node_modules/jsdom/lib/jsdom/virtual-console.js:29:45)
+      at reportException (node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:70:28)
+      at innerInvokeEventListeners (node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:341:9)
+      at invokeEventListeners (node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:274:3)
+      at HTMLUnknownElementImpl._dispatch (node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:221:9)
+      at HTMLUnknownElementImpl.dispatchEvent (node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:94:17)
+      at HTMLUnknownElement.dispatchEvent (node_modules/jsdom/lib/jsdom/living/generated/EventTarget.js:231:34)
+      at Object.invokeGuardedCallbackDev (node_modules/react-dom/cjs/react-dom.development.js:4213:16)
+      at invokeGuardedCallback (node_modules/react-dom/cjs/react-dom.development.js:4277:31)
+      at reportUncaughtErrorInDEV (node_modules/react-dom/cjs/react-dom.development.js:22877:5)
+      at captureCommitPhaseError (node_modules/react-dom/cjs/react-dom.development.js:27165:5)
+      at commitLayoutMountEffects_complete (node_modules/react-dom/cjs/react-dom.development.js:24729:9)
+      at commitLayoutEffects_begin (node_modules/react-dom/cjs/react-dom.development.js:24713:7)
+      at commitLayoutEffects (node_modules/react-dom/cjs/react-dom.development.js:24651:3)
+      at commitRootImpl (node_modules/react-dom/cjs/react-dom.development.js:26862:5)
+      at commitRoot (node_modules/react-dom/cjs/react-dom.development.js:26721:5)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:26156:3)
+      at flushSyncCallbacks (node_modules/react-dom/cjs/react-dom.development.js:12042:22)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at recursivelyFlushAsyncActWork (node_modules/react/cjs/react.development.js:2633:9)
+      at node_modules/react/cjs/react.development.js:2545:15
+
+  console.error
+    The above error occurred in the <ForwardRef(Portal)> component:
+    
+        at Portal (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@mui\material\node\Portal\Portal.js:34:5)
+        at Modal (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@mui\material\node\Modal\Modal.js:88:59)
+        at C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@emotion\react\dist\emotion-element-a1829a1e.cjs.js:58:23
+        at Popover (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@mui\material\node\Popover\Popover.js:102:59)
+        at C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@emotion\react\dist\emotion-element-a1829a1e.cjs.js:58:23
+        at Menu (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@mui\material\node\Menu\Menu.js:76:59)
+        at DataTableRowActions (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\src\components\common\DataTableRowActions.jsx:26:32)
+        at td
+        at C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@emotion\react\dist\emotion-element-a1829a1e.cjs.js:58:23
+        at TableCell (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@mui\material\node\TableCell\TableCell.js:108:59)
+        at tr
+        at C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@emotion\react\dist\emotion-element-a1829a1e.cjs.js:58:23
+        at TableRow (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@mui\material\node\TableRow\TableRow.js:70:59)
+        at tbody
+        at C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@emotion\react\dist\emotion-element-a1829a1e.cjs.js:58:23
+        at TableBody (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@mui\material\node\TableBody\TableBody.js:44:59)
+        at table
+        at C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@emotion\react\dist\emotion-element-a1829a1e.cjs.js:58:23
+        at Table (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@mui\material\node\Table\Table.js:61:59)
+        at div
+        at C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@emotion\react\dist\emotion-element-a1829a1e.cjs.js:58:23
+        at Paper (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@mui\material\node\Paper\Paper.js:70:59)
+        at C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@emotion\react\dist\emotion-element-a1829a1e.cjs.js:58:23
+        at TableContainer (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@mui\material\node\TableContainer\TableContainer.js:40:59)
+        at div
+        at C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@emotion\react\dist\emotion-element-a1829a1e.cjs.js:58:23
+        at Box (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\node_modules\@mui\system\createBox.js:31:41)
+        at DataTable (C:\Users\devops-ops\Desktop\Ai-projects\revivebusines-production\frontend\src\components\common\DataTable.jsx:44:3)
+    
+    Consider adding an error boundary to your tree to customize error handling behavior.
+    Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+      at logCapturedError (node_modules/react-dom/cjs/react-dom.development.js:18704:23)
+      at update.callback (node_modules/react-dom/cjs/react-dom.development.js:18737:5)
+      at callCallback (node_modules/react-dom/cjs/react-dom.development.js:15036:12)
+      at commitUpdateQueue (node_modules/react-dom/cjs/react-dom.development.js:15057:9)
+      at commitLayoutEffectOnFiber (node_modules/react-dom/cjs/react-dom.development.js:23430:13)
+      at commitLayoutMountEffects_complete (node_modules/react-dom/cjs/react-dom.development.js:24727:9)
+      at commitLayoutEffects_begin (node_modules/react-dom/cjs/react-dom.development.js:24713:7)
+      at commitLayoutEffects (node_modules/react-dom/cjs/react-dom.development.js:24651:3)
+      at commitRootImpl (node_modules/react-dom/cjs/react-dom.development.js:26862:5)
+      at commitRoot (node_modules/react-dom/cjs/react-dom.development.js:26721:5)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:26156:3)
+      at flushSyncCallbacks (node_modules/react-dom/cjs/react-dom.development.js:12042:22)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at recursivelyFlushAsyncActWork (node_modules/react/cjs/react.development.js:2633:9)
+      at node_modules/react/cjs/react.development.js:2545:15
+
+FAIL src/components/common/DataTable.test.js (8.016 s)
+  √ renders configured fields and requests server-side sorting (75 ms)
+  √ shows distinct filtered and retryable error states (28 ms)
+  × confirms destructive actions and calls their handlers (65 ms)
+  √ hides denied or conditionally unavailable actions (8 ms)
+  √ selects rows and reports selected count (17 ms)
+
+  ● confirms destructive actions and calls their handlers
+
+    TypeError: Failed to execute 'contains' on 'Node': parameter 1 is not of type 'Node'.
+
+      at Object.exports.convert (node_modules/jsdom/lib/jsdom/living/generated/Node.js:25:9)
+      at HTMLBodyElement.contains (node_modules/jsdom/lib/jsdom/living/generated/Node.js:253:28)
+      at Array.Resolver (eval at compile (node_modules/nwsapi/src/nwsapi.js:1021:17), <anonymous>:3:67)
+      at match_assert (node_modules/nwsapi/src/nwsapi.js:1736:13)
+      at Object._matches [as match] (node_modules/nwsapi/src/nwsapi.js:1813:14)
+      at exports.matchesDontThrow (node_modules/jsdom/lib/jsdom/living/helpers/selectors.js:29:36)
+      at matches (node_modules/jsdom/lib/jsdom/living/helpers/style-rules.js:50:10)
+      at node_modules/jsdom/lib/jsdom/living/helpers/style-rules.js:35:18
+          at Array.forEach (<anonymous>)
+      at handleSheet (node_modules/jsdom/lib/jsdom/living/helpers/style-rules.js:26:13)
+          at Array.forEach (<anonymous>)
+      at exports.forEachMatchingSheetRuleOfElement (node_modules/jsdom/lib/jsdom/living/helpers/style-rules.js:46:11)
+      at Window.getComputedStyle (node_modules/jsdom/lib/jsdom/browser/Window.js:802:5)
+      at getPaddingRight (node_modules/@mui/material/node/Modal/ModalManager.js:25:61)
+      at handleContainer (node_modules/@mui/material/node/Modal/ModalManager.js:70:41)
+      at ModalManager.mount (node_modules/@mui/material/node/Modal/ModalManager.js:180:31)
+      at handleMounted (node_modules/@mui/material/node/Modal/useModal.js:70:13)
+      at node_modules/@mui/material/node/Modal/useModal.js:95:7
+      at node_modules/@mui/utils/useEventCallback/useEventCallback.js:25:19
+      at setRef (node_modules/@mui/utils/setRef/setRef.js:22:5)
+      at node_modules/@mui/material/node/Portal/Portal.js:47:34
+      at commitHookEffectListMount (node_modules/react-dom/cjs/react-dom.development.js:23189:26)
+      at commitLayoutEffectOnFiber (node_modules/react-dom/cjs/react-dom.development.js:23312:15)
+      at commitLayoutMountEffects_complete (node_modules/react-dom/cjs/react-dom.development.js:24727:9)
+      at commitLayoutEffects_begin (node_modules/react-dom/cjs/react-dom.development.js:24713:7)
+      at commitLayoutEffects (node_modules/react-dom/cjs/react-dom.development.js:24651:3)
+      at commitRootImpl (node_modules/react-dom/cjs/react-dom.development.js:26862:5)
+      at commitRoot (node_modules/react-dom/cjs/react-dom.development.js:26721:5)
+      at performSyncWorkOnRoot (node_modules/react-dom/cjs/react-dom.development.js:26156:3)
+      at flushSyncCallbacks (node_modules/react-dom/cjs/react-dom.development.js:12042:22)
+      at flushActQueue (node_modules/react/cjs/react.development.js:2667:24)
+      at recursivelyFlushAsyncActWork (node_modules/react/cjs/react.development.js:2633:9)
+      at node_modules/react/cjs/react.development.js:2545:15
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 4 passed, 5 total
+Snapshots:   0 total
+Time:        19.836 s
+Ran all test suites matching /src\\components\\common\\DataTable.test.js/i.

@@ -18,6 +18,9 @@ import {
   Toolbar,
   Typography,
 } from '@mui/material';
+import { alpha } from '@mui/material/styles';
+import InboxOutlinedIcon from '@mui/icons-material/InboxOutlined';
+import SearchOffOutlinedIcon from '@mui/icons-material/SearchOffOutlined';
 import DataTableRowActions from './DataTableRowActions';
 
 const getValue = (row, field) => {
@@ -112,10 +115,31 @@ const DataTable = ({
   };
 
   return (
-    <Box sx={{ position: 'relative' }}>
-      {loading && hasRows && <LinearProgress sx={{ position: 'absolute', inset: '0 0 auto', zIndex: 3 }} />}
+    <Box
+      sx={(theme) => ({
+        position: 'relative',
+        overflow: 'hidden',
+        border: '1px solid',
+        borderColor: 'divider',
+        borderRadius: 2,
+        bgcolor: 'background.paper',
+        boxShadow: `0 1px 2px ${alpha(theme.palette.common.black, 0.04)}, 0 8px 24px ${alpha(theme.palette.common.black, 0.035)}`,
+      })}
+    >
+      {loading && hasRows && <LinearProgress sx={{ position: 'absolute', inset: '0 0 auto', zIndex: 4, height: 3 }} />}
       {(toolbar || (selectable && selectedIds.length > 0)) && (
-        <Toolbar sx={{ gap: 1, px: { xs: 1, sm: 2 }, flexWrap: 'wrap' }}>
+        <Toolbar
+          sx={(theme) => ({
+            gap: 1,
+            px: { xs: 1.5, sm: 2.5 },
+            py: 1,
+            minHeight: 60,
+            flexWrap: 'wrap',
+            borderBottom: '1px solid',
+            borderColor: 'divider',
+            bgcolor: alpha(theme.palette.primary.main, 0.025),
+          })}
+        >
           {selectable && selectedIds.length > 0 ? (
             <>
               <Typography variant="subtitle2" sx={{ flex: 1 }}>{selectedIds.length} selected</Typography>
@@ -127,13 +151,21 @@ const DataTable = ({
       <TableContainer
         component={Paper}
         elevation={0}
-        sx={{ maxHeight: { xs: 560, lg: 680 }, overflow: 'auto', WebkitOverflowScrolling: 'touch' }}
+        sx={{
+          maxHeight: { xs: 560, lg: 680 },
+          overflow: 'auto',
+          WebkitOverflowScrolling: 'touch',
+          borderRadius: 0,
+          boxShadow: 'none',
+          scrollbarWidth: 'thin',
+          scrollbarColor: 'action.active transparent',
+        }}
       >
         <Table size="small" stickyHeader sx={{ minWidth }} aria-busy={loading} {...tableProps}>
           <TableHead>
             <TableRow>
               {selectable && (
-                <TableCell padding="checkbox" sx={{ bgcolor: 'grey.100' }}>
+                <TableCell padding="checkbox" sx={{ bgcolor: 'grey.50' }}>
                   <Checkbox
                     size="small"
                     checked={allSelected}
@@ -154,10 +186,16 @@ const DataTable = ({
                     sx={{
                       width: config.width,
                       minWidth: config.minWidth,
+                      height: 52,
+                      py: 1.25,
+                      fontSize: '0.75rem',
                       fontWeight: 700,
+                      letterSpacing: '0.035em',
+                      textTransform: 'uppercase',
                       whiteSpace: 'nowrap',
-                      bgcolor: 'grey.100',
-                      color: 'text.primary',
+                      bgcolor: 'grey.50',
+                      color: 'text.secondary',
+                      borderBottom: '1px solid',
                       borderBottomColor: 'divider',
                       ...config.sx,
                       ...config.responsiveSx,
@@ -176,7 +214,20 @@ const DataTable = ({
                 );
               })}
               {rowActions && (
-                <TableCell align="center" sx={{ width: 80, bgcolor: 'grey.100', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                <TableCell
+                  align="center"
+                  sx={{
+                    width: 80,
+                    height: 52,
+                    bgcolor: 'grey.50',
+                    color: 'text.secondary',
+                    fontSize: '0.75rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.035em',
+                    textTransform: 'uppercase',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
                   Actions
                 </TableCell>
               )}
@@ -208,8 +259,32 @@ const DataTable = ({
               </TableRow>
             ) : !hasRows ? (
               <TableRow>
-                <TableCell colSpan={columnCount} align="center" sx={{ py: 7 }}>
-                  <Typography color="text.secondary">{hasActiveFilters ? noResultsMessage : emptyMessage}</Typography>
+                <TableCell colSpan={columnCount} align="center" sx={{ py: 8, px: 2 }}>
+                  <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1.25 }}>
+                    <Box
+                      sx={(theme) => ({
+                        display: 'grid',
+                        placeItems: 'center',
+                        width: 52,
+                        height: 52,
+                        borderRadius: '50%',
+                        color: 'primary.main',
+                        bgcolor: alpha(theme.palette.primary.main, 0.08),
+                      })}
+                    >
+                      {hasActiveFilters
+                        ? <SearchOffOutlinedIcon fontSize="medium" />
+                        : <InboxOutlinedIcon fontSize="medium" />}
+                    </Box>
+                    <Typography variant="subtitle1" fontWeight={650} color="text.primary">
+                      {hasActiveFilters ? noResultsMessage : emptyMessage}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary">
+                      {hasActiveFilters
+                        ? 'Try changing or clearing your filters to see more records.'
+                        : 'Records will appear here when they are available.'}
+                    </Typography>
+                  </Box>
                 </TableCell>
               </TableRow>
             ) : (
@@ -222,7 +297,21 @@ const DataTable = ({
                     hover
                     selected={selectable && selectedIds.includes(key)}
                     onClick={onRowClick ? () => onRowClick(row) : undefined}
-                    sx={{ cursor: onRowClick ? 'pointer' : 'default', '& .MuiTableCell-root': { py: 1.25 } }}
+                    sx={{
+                      cursor: onRowClick ? 'pointer' : 'default',
+                      transition: 'background-color 140ms ease, box-shadow 140ms ease',
+                      '& .MuiTableCell-root': {
+                        height: 58,
+                        py: 1.25,
+                        px: { xs: 1.25, sm: 2 },
+                        color: 'text.secondary',
+                        fontSize: '0.875rem',
+                        borderBottomColor: 'divider',
+                      },
+                      '&:hover .MuiTableCell-root': { color: 'text.primary' },
+                      '&:last-child .MuiTableCell-root': { borderBottom: 0 },
+                      '&:focus-within': { boxShadow: (theme) => `inset 3px 0 0 ${theme.palette.primary.main}` },
+                    }}
                   >
                     {selectable && (
                       <TableCell padding="checkbox" onClick={(event) => event.stopPropagation()}>
@@ -265,6 +354,28 @@ const DataTable = ({
           showFirstButton
           showLastButton
           disabled={loading && !hasRows}
+          sx={{
+            px: { xs: 1, sm: 2 },
+            borderTop: '1px solid',
+            borderColor: 'divider',
+            bgcolor: 'background.paper',
+            '& .MuiTablePagination-toolbar': {
+              minHeight: 60,
+              flexWrap: { xs: 'wrap', sm: 'nowrap' },
+              justifyContent: { xs: 'center', sm: 'flex-end' },
+              rowGap: 0.5,
+              px: { xs: 0.5, sm: 2 },
+            },
+            '& .MuiTablePagination-selectLabel': {
+              fontSize: '0.8125rem',
+              color: 'text.secondary',
+            },
+            '& .MuiTablePagination-displayedRows': {
+              fontSize: '0.8125rem',
+              color: 'text.secondary',
+            },
+            '& .MuiTablePagination-actions': { ml: { xs: 0, sm: 2 } },
+          }}
         />
       )}
     </Box>

@@ -10,6 +10,7 @@ import {
   Tooltip,
 } from '@mui/material';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
+import { alpha } from '@mui/material/styles';
 import { useAuth } from '../../hooks/useAuth';
 import { SweetAlert } from '../../utils/sweetAlert';
 
@@ -77,6 +78,19 @@ const DataTableRowActions = ({ row, actions = [], maxInline = 1, loading = false
           size="small"
           aria-label={label}
           color={action.danger ? 'error' : 'default'}
+          sx={(theme) => ({
+            width: 34,
+            height: 34,
+            color: action.danger ? 'error.main' : 'text.secondary',
+            border: '1px solid transparent',
+            borderRadius: 1.5,
+            transition: 'background-color 140ms ease, border-color 140ms ease, color 140ms ease',
+            '&:hover': {
+              color: action.danger ? 'error.dark' : 'primary.main',
+              bgcolor: alpha(action.danger ? theme.palette.error.main : theme.palette.primary.main, 0.08),
+              borderColor: alpha(action.danger ? theme.palette.error.main : theme.palette.primary.main, 0.12),
+            },
+          })}
           disabled={disabled}
           onClick={(event) => {
             event.stopPropagation();
@@ -103,6 +117,16 @@ const DataTableRowActions = ({ row, actions = [], maxInline = 1, loading = false
               <IconButton
                 size="small"
                 aria-label="More actions"
+                sx={(theme) => ({
+                  width: 34,
+                  height: 34,
+                  borderRadius: 1.5,
+                  color: 'text.secondary',
+                  '&:hover': {
+                    color: 'primary.main',
+                    bgcolor: alpha(theme.palette.primary.main, 0.08),
+                  },
+                })}
                 disabled={busy}
                 onClick={(event) => {
                   event.stopPropagation();
@@ -117,9 +141,21 @@ const DataTableRowActions = ({ row, actions = [], maxInline = 1, loading = false
             anchorEl={anchorEl}
             open={Boolean(anchorEl)}
             onClose={closeMenu}
+            disableScrollLock
             onClick={(event) => event.stopPropagation()}
             anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
             transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+            PaperProps={{
+              elevation: 4,
+              sx: {
+                minWidth: 200,
+                mt: 0.5,
+                borderRadius: 2,
+                border: '1px solid',
+                borderColor: 'divider',
+                '& .MuiMenuItem-root': { minHeight: 42, mx: 0.5, borderRadius: 1.25 },
+              },
+            }}
           >
             {menuActions.map((action, index) => {
               const disabled = busy || evaluate(action.disabled, row, false);
