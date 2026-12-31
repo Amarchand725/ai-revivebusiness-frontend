@@ -64,6 +64,7 @@ const GenerateSalesInformation = lazy(() => import("../pages/reports/GenerateSal
 const GeneratePaymentSummary = lazy(() => import("../pages/reports/GeneratePaymentSummary.jsx"));
 const ClientsAsPerStatus = lazy(() => import("../pages/reports/ClientsAsPerStatus.jsx"));
 const NotificationsPage = lazy(() => import("../pages/NotificationsPage.jsx"));
+const NotificationDesignPreview = lazy(() => import("../pages/NotificationDesignPreview.jsx"));
 const CallRecordList = lazy(() => import("../pages/callRecords/CallRecordList.jsx"));
 const CreateCallRecord = lazy(() => import("../pages/callRecords/CreateCallRecord.jsx"));
 const ViewCallRecord = lazy(() => import("../pages/callRecords/ViewCallRecord.jsx"));
@@ -133,6 +134,9 @@ export const AppRoutes = () => (
     <Routes>
     <Route path="/login" element={<Login />} />
     <Route path="/register" element={<Register />} />
+    {process.env.NODE_ENV === 'development' && (
+      <Route path="/notification-design-preview" element={<NotificationDesignPreview />} />
+    )}
     <Route
       path="/"
       element={
