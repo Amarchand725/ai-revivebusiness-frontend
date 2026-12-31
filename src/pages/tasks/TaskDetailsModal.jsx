@@ -50,6 +50,7 @@ import TaskDetailsHeader from './taskDetailsModal/TaskDetailsHeader';
 import EditableTaskTextCard from './taskDetailsModal/EditableTaskTextCard';
 import TaskActivityTabsCard from './taskDetailsModal/TaskActivityTabsCard';
 import TaskSummaryPanel from './taskDetailsModal/TaskSummaryPanel';
+import TaskLeadCard from './taskDetailsModal/TaskLeadCard';
 
 const statusLabel = (s) => s.label ?? s.name ?? s.title ?? String(s.id);
 
@@ -406,6 +407,9 @@ export default function TaskDetailsModal({ open, taskId, onClose, onUpdated }) {
   const [descriptionDraft, setDescriptionDraft] = useState('');
 
   const taskTitle = task?.title ?? 'Task details';
+  const canUploadAttachments = Boolean(user?.id) && (task?.assignees ?? []).some(
+    (assignee) => String(assignee?.id) === String(user.id)
+  );
 
   const syncCommentEditorState = useCallback(() => {
     const html = commentEditorRef.current?.innerHTML ?? '';
@@ -536,6 +540,10 @@ export default function TaskDetailsModal({ open, taskId, onClose, onUpdated }) {
 
   const handleCommentFileUpload = useCallback(
     async (files, { insertImages = true } = {}) => {
+      if (!canUploadAttachments) {
+        toast.error('Only users assigned to this task can upload attachments.');
+        return;
+      }
       const pickedFiles = Array.from(files || []).filter(Boolean);
       if (pickedFiles.length === 0) return;
 
@@ -584,7 +592,7 @@ export default function TaskDetailsModal({ open, taskId, onClose, onUpdated }) {
         setCommentUploadingImage(false);
       }
     },
-    [insertHtmlAtCommentSelection, saveCommentSelection, uploadCommentFile]
+    [canUploadAttachments, insertHtmlAtCommentSelection, saveCommentSelection, uploadCommentFile]
   );
 
   const handleCommentAttachmentRemove = useCallback(
@@ -1339,6 +1347,12 @@ export default function TaskDetailsModal({ open, taskId, onClose, onUpdated }) {
                 valueTypographyProps={{ variant: 'body1' }}
               />
 
+              <TaskLeadCard
+                lead={task?.lead}
+                onDownload={handleDownloadAttachment}
+                downloadingId={downloadingId}
+              />
+
               <TaskActivityTabsCard
                 tab={tab}
                 onTabChange={setTab}
@@ -1347,6 +1361,7 @@ export default function TaskDetailsModal({ open, taskId, onClose, onUpdated }) {
                 attachmentCount={attachmentCount}
                 commentsProps={{
                   comments,
+                  canUploadAttachments,
                   currentUserId: user?.id,
                   isEditorHtmlEmpty,
                   formatCommentHtmlForDisplay,

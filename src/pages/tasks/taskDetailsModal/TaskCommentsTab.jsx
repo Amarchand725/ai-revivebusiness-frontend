@@ -15,6 +15,7 @@ import AttachFileIcon from '@mui/icons-material/AttachFile';
 import RedoIcon from '@mui/icons-material/Redo';
 import UndoIcon from '@mui/icons-material/Undo';
 import Can from '../../../components/permissions/Can';
+import AttachmentPreview, { attachmentTypeIcon } from './AttachmentPreview';
 
 export default function TaskCommentsTab({
   comments,
@@ -22,7 +23,7 @@ export default function TaskCommentsTab({
   isEditorHtmlEmpty,
   formatCommentHtmlForDisplay,
   handleCommentContentClick,
-  attachmentTypeIcon,
+  canUploadAttachments,
   handleDownloadAttachment,
   commentFileInputRef,
   handleCommentFileInputChange,
@@ -157,14 +158,10 @@ export default function TaskCommentsTab({
                       }}
                     >
                       {comment.attachments.map((file, fileIndex) => (
-                        <Chip
+                        <AttachmentPreview
                           key={file?.id ?? fileIndex}
-                          size="small"
-                          variant="outlined"
-                          icon={attachmentTypeIcon(file)}
-                          label={file?.document_name ?? file?.file_name ?? file?.title ?? 'Attachment'}
-                          onClick={() => handleDownloadAttachment(file)}
-                          clickable
+                          attachment={file}
+                          onDownload={handleDownloadAttachment}
                         />
                       ))}
                     </Box>
@@ -194,6 +191,7 @@ export default function TaskCommentsTab({
           ref={commentFileInputRef}
           type="file"
           multiple
+          disabled={!canUploadAttachments}
           hidden
           onChange={handleCommentFileInputChange}
         />
@@ -214,7 +212,7 @@ export default function TaskCommentsTab({
             event.preventDefault();
             setCommentDragActive(false);
           }}
-          onDrop={handleCommentEditorDrop}
+          onDrop={canUploadAttachments ? handleCommentEditorDrop : undefined}
         >
           <Box
             sx={{
@@ -244,6 +242,8 @@ export default function TaskCommentsTab({
               size="small"
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => commentFileInputRef.current?.click()}
+              disabled={!canUploadAttachments}
+              aria-label="Attach files"
               sx={{ color: 'text.secondary' }}
             >
               <AttachFileIcon fontSize="small" />
@@ -361,7 +361,9 @@ export default function TaskCommentsTab({
             ) : null}
             {!commentUploadingImage ? (
               <Typography variant="caption" color="text.secondary">
-                Drag and drop files here or use the attach button.
+                {canUploadAttachments
+                  ? 'Drag and drop files here or use the attach button.'
+                  : 'Only assigned users can upload attachments.'}
               </Typography>
             ) : null}
             <Button

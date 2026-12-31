@@ -64,6 +64,8 @@ import { extractList, extractData } from '../../utils/response';
 import StatusDialog from '../../components/Leads/dialogs/StatusDialog';
 import Can from '../../components/permissions/Can';
 import { useLazySelectOptions } from '../../hooks/useLazySelectOptions';
+import LeadTasksTab from './LeadTasksTab';
+import TaskDetailsModal from '../tasks/TaskDetailsModal';
 
 const LeadDetail = () => {
   const navigate = useNavigate();
@@ -71,6 +73,8 @@ const LeadDetail = () => {
   const [openImageDialog, setOpenImageDialog] = useState(false);
   const [selectedImage, setSelectedImage] = useState('');
   const [meetingTab, setMeetingTab] = useState(0);
+  const [leadTab, setLeadTab] = useState(0);
+  const [selectedTaskId, setSelectedTaskId] = useState(null);
   const [downloadingAttachmentId, setDownloadingAttachmentId] = useState(null);
   const [statusDialogOpen, setStatusDialogOpen] = useState(false);
   const [newStatus, setNewStatus] = useState('');
@@ -366,6 +370,7 @@ const LeadDetail = () => {
   }
 
   const meetingsList = Array.isArray(lead.meetings) ? lead.meetings : [];
+  const leadTasks = Array.isArray(lead.tasks) ? lead.tasks : [];
   const safeMeetingTab = Math.min(meetingTab, Math.max(0, meetingsList.length - 1));
   const activeMeeting = meetingsList[safeMeetingTab];
 
@@ -422,7 +427,12 @@ const LeadDetail = () => {
             </Box>
           </Box>
 
-          <Grid container spacing={3}>
+          <Tabs value={leadTab} onChange={(_, value) => setLeadTab(value)} sx={{ mb: 3 }}>
+            <Tab label="Overview" />
+            <Tab label={`Tasks (${leadTasks.length})`} />
+          </Tabs>
+
+          <Grid container spacing={3} sx={{ display: leadTab === 0 ? 'flex' : 'none' }}>
             {/* Left Column - Lead Information */}
             <Grid item xs={12} md={8}>
               {/* Basic Information Card */}
@@ -983,6 +993,8 @@ const LeadDetail = () => {
               </Card>
             </Grid>
           </Grid>
+      {leadTab === 1 && <LeadTasksTab tasks={leadTasks} onViewTask={setSelectedTaskId} />}
+      <TaskDetailsModal open={Boolean(selectedTaskId)} taskId={selectedTaskId} onClose={() => setSelectedTaskId(null)} onUpdated={refetchLead} />
       </Container>
 
       {/* Image Preview Dialog */}

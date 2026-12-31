@@ -1,22 +1,8 @@
 import React from 'react';
-import {
-  Alert,
-  Button,
-  CircularProgress,
-  Paper,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-} from '@mui/material';
+import { Alert, Box, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
+import AttachmentPreview from './AttachmentPreview';
 
-export default function TaskAttachmentsTab({
-  taskAttachments,
-  handleDownloadAttachment,
-  downloadingId,
-}) {
+export default function TaskAttachmentsTab({ taskAttachments, handleDownloadAttachment, downloadingId }) {
   if (taskAttachments.length === 0) {
     return <Alert severity="info">No task attachments found.</Alert>;
   }
@@ -28,27 +14,23 @@ export default function TaskAttachmentsTab({
           <TableRow>
             <TableCell>File</TableCell>
             <TableCell>Created</TableCell>
-            <TableCell align="right">Action</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
           {taskAttachments.map((attachment, index) => {
-            const downloadKey = attachment?.id ?? attachment?.attachment_id ?? index;
+            const key = attachment?.id ?? attachment?.attachment_id ?? index;
             return (
-              <TableRow key={downloadKey}>
+              <TableRow key={key}>
                 <TableCell>
-                  {attachment?.document_name ?? attachment?.file_name ?? attachment?.title ?? 'Attachment'}
+                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                    <AttachmentPreview
+                      attachment={attachment}
+                      onDownload={handleDownloadAttachment}
+                      downloading={downloadingId === key}
+                    />
+                  </Box>
                 </TableCell>
                 <TableCell>{attachment?.created_at ?? '—'}</TableCell>
-                <TableCell align="right">
-                  <Button
-                    size="small"
-                    onClick={() => handleDownloadAttachment(attachment)}
-                    disabled={downloadingId === downloadKey}
-                  >
-                    {downloadingId === downloadKey ? <CircularProgress size={16} /> : 'Download'}
-                  </Button>
-                </TableCell>
               </TableRow>
             );
           })}

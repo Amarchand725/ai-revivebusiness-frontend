@@ -449,13 +449,8 @@ const CreateOrder = () => {
                                                     // Non-recurring services bill once — the API
                                                     // rejects anything outside BillingCycleEnum,
                                                     // whose one-off value is "one-time".
-                                                    updateService(
-                                                        index,
-                                                        "billing_cycle",
-                                                        value.is_recurring ? "monthly" : ONE_TIME
-                                                    );
-                                                }
-                                            }}
+                                                    updateService(index, "billing_cycle", value.is_recurring ? "monthly" : ONE_TIME);
+                                                }}}
                                             onOpen={loadServices}
                                             loading={serviceSelect.loading}
                                             getOptionLabel={(option) => option?.label || ""}
@@ -500,14 +495,13 @@ const CreateOrder = () => {
                                             >
                                                 {/* A non-recurring service can only bill once, so
                                                     the cycle is fixed and the field is disabled. */}
+                                                <MenuItem value={ONE_TIME}>One-time</MenuItem>
                                                 {item.service?.is_recurring ? (
                                                     [
                                                         <MenuItem key="monthly" value="monthly">Monthly</MenuItem>,
                                                         <MenuItem key="yearly" value="yearly">Yearly</MenuItem>,
                                                     ]
-                                                ) : (
-                                                    <MenuItem value={ONE_TIME}>One-time</MenuItem>
-                                                )}
+                                                ) : null}
                                             </Select>
                                         </FormControl>
                                     </Grid>
