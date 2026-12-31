@@ -9,6 +9,7 @@ import AuthInit from './components/AuthInit';
 import { PermissionProvider } from './context/PermissionContext';
 import { SidebarRailProvider } from './context/SidebarRailContext';
 import QuickNotesDock from './components/quickNotes/QuickNotesDock';
+import RealtimeNotificationsProvider from './context/RealtimeNotificationsProvider';
 import { store } from './store';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -39,11 +40,13 @@ root.render(
         <AuthInit>
           <PermissionProvider>
             <AppThemeProvider>
+              <RealtimeNotificationsProvider>
               <SidebarRailProvider>
                 <App />
                 <QuickNotesDock />
                 <ToastContainer position="top-right" autoClose={3000} />
               </SidebarRailProvider>
+              </RealtimeNotificationsProvider>
             </AppThemeProvider>
           </PermissionProvider>
         </AuthInit>

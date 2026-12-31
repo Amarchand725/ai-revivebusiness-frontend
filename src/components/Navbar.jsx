@@ -42,7 +42,7 @@ const ORANGE_STRIP_HEIGHT = 2;
 const HEADER_TOP_IMPERSONATING = IMPERSONATION_BANNER_HEIGHT + ORANGE_STRIP_HEIGHT;
 
 const Navbar = () => {
-  const [fetchNotifications] = useLazyGetNotificationsQuery();
+  const [fetchNotifications, { data: realtimeNotificationData }] = useLazyGetNotificationsQuery();
   const [markNotificationAsRead] = useMarkNotificationAsReadMutation();
   const { user, logout, impersonating, leaveImpersonation } = useAuth();
   const { preset } = useAppTheme();
@@ -66,6 +66,13 @@ const Navbar = () => {
     // return () => clearInterval(interval);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- intentional dependency list
   }, []);
+
+  useEffect(() => {
+    const data = realtimeNotificationData?.data ?? realtimeNotificationData;
+    if (!data) return;
+    setNotifications(data?.unread ?? data?.data?.unread ?? []);
+    setTotalUnread(data?.total_unread ?? data?.data?.total_unread ?? 0);
+  }, [realtimeNotificationData]);
 
   // User menu handlers
   const handleUserMenuOpen = (event) => {

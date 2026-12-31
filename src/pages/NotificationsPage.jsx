@@ -54,7 +54,7 @@ const isUnread = (n) => {
 
 const NotificationsPage = () => {
   const navigate = useNavigate();
-  const [fetchNotificationsList] = useLazyGetNotificationsListQuery();
+  const [fetchNotificationsList, { data: realtimeNotificationData }] = useLazyGetNotificationsListQuery();
   const [markNotificationAsRead] = useMarkNotificationAsReadMutation();
   const [list, setList] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -85,6 +85,17 @@ const NotificationsPage = () => {
       setLoading(false);
     }
   }, [fetchNotificationsList, page, rowsPerPage]);
+
+  useEffect(() => {
+    if (!realtimeNotificationData) return;
+    const raw = extractList(realtimeNotificationData);
+    const rows = Array.isArray(raw) ? raw : [];
+    setList(rows);
+    const pag = extractPagination(realtimeNotificationData);
+    const nextTotal = Number(pag.total);
+    setTotal(Number.isFinite(nextTotal) && nextTotal > 0 ? nextTotal : rows.length);
+    setLoading(false);
+  }, [realtimeNotificationData]);
 
   useEffect(() => {
     fetchList();
