@@ -2,7 +2,6 @@ import React, {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
   useState,
 } from 'react';
@@ -14,8 +13,9 @@ export const PermissionProvider = ({ children }) => {
   const [fetchAllPermissions] = useLazyGetAllPermissionsQuery();
   const [allPermissions, setAllPermissions] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [hasFetched, setHasFetched] = useState(false);
 
+  // Authorization uses the profile permissions in Redux. Load the complete
+  // catalogue only when a permission-management consumer explicitly asks.
   const fetchPermissions = useCallback(async () => {
     const token = localStorage.getItem('token');
     if (!token) return;
@@ -41,29 +41,17 @@ export const PermissionProvider = ({ children }) => {
       }
     } finally {
       setLoading(false);
-      setHasFetched(true);
     }
   }, [fetchAllPermissions]);
-
-  useEffect(() => {
-    const token = localStorage.getItem('token');
-    if (token && !hasFetched) {
-      fetchPermissions();
-    }
-  }, [hasFetched, fetchPermissions]);
-
-  const refetch = useCallback(() => {
-    setHasFetched(false);
-  }, []);
 
   const value = useMemo(
     () => ({
       allPermissions,
       loading,
-      refetch,
+      refetch: fetchPermissions,
       fetchPermissions,
     }),
-    [allPermissions, loading, refetch, fetchPermissions]
+    [allPermissions, loading, fetchPermissions]
   );
 
   return (

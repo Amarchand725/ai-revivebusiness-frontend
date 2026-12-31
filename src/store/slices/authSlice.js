@@ -68,13 +68,6 @@ const initialState = getInitialState();
 const normalizePermission = (name) =>
   (name || '').toLowerCase().replace(/\s+/g, '-').replace(/_/g, '-');
 
-const extractPermissionNames = (response) => {
-  const permsData = response?.data?.data?.permissions || response?.data || [];
-  return (Array.isArray(permsData) ? permsData : [])
-    .map((p) => (typeof p === 'string' ? p : p?.name || p?.permission_name))
-    .filter(Boolean)
-    .map(normalizePermission);
-};
 
 /** Extract permission names from user object or profile response */
 
@@ -105,11 +98,6 @@ const extractProfilePermissions = (profileResponse) => {
     .map(normalizePermission);
 };
 
-/** Merge role permissions with user permissions (deduplicated) */
-const mergePermissions = (rolePerms, userPerms) => {
-  const set = new Set([...(rolePerms || []), ...(userPerms || [])]);
-  return [...set];
-};
 
 export const getUserId = (user) => {
   if (user == null) return null;
@@ -177,20 +165,11 @@ const setImpersonationStorage = (active) => {
   else localStorage.removeItem('impersonating');
 };
 
-const loadPermissionsForProfile = async (dispatch, profileRes, profileUser) => {
-  const profilePerms = extractProfilePermissions(profileRes);
-  const roleId = profileUser?.role?.id || profileUser?.roles?.[0]?.id;
-  let rolePerms = [];
-  if (roleId) {
-    try {
-      const permRes = await authRequest(dispatch, 'getRoleByIdForAuth', roleId);
-      rolePerms = extractPermissionNames(permRes);
-    } catch (e) {
-      // Role fetch may fail; use profile perms only
-    }
-  }
-  return mergePermissions(rolePerms, profilePerms);
-};
+const loadPermissionsForProfile = (profileRes) =>
+  extractProfilePermissions(profileRes);
+
+
+
 
 const hydrateSessionAfterTokenChange = async (dispatch, token, options = {}) => {
   const { clearImpersonation = true } = options;
@@ -209,7 +188,7 @@ const hydrateSessionAfterTokenChange = async (dispatch, token, options = {}) => 
     localStorage.setItem('user', JSON.stringify(profileUser));
   }
 
-  const permissions = await loadPermissionsForProfile(dispatch, profileRes, profileUser);
+  const permissions = loadPermissionsForProfile(profileRes);
   dispatch(setPermissions(permissions));
   dispatch(setPermissionsReady(true));
 
@@ -306,7 +285,7 @@ export const checkAuth = () => async (dispatch, getState) => {
       localStorage.removeItem('impersonating');
     }
 
-    const permissions = await loadPermissionsForProfile(dispatch, profileRes, userData);
+    const permissions = loadPermissionsForProfile(profileRes);
     dispatch(setPermissions(permissions));
     dispatch(setPermissionsReady(true));
 
@@ -360,7 +339,7 @@ export const loginUser = (credentials) => async (dispatch) => {
       localStorage.setItem('user', JSON.stringify(profileUser));
     }
 
-    const permissions = await loadPermissionsForProfile(dispatch, profileRes, profileUser);
+    const permissions = loadPermissionsForProfile(profileRes);
     dispatch(setPermissions(permissions));
     dispatch(setPermissionsReady(true));
 
@@ -395,10 +374,7 @@ export const logoutUser = () => async (dispatch) => {
 export const refreshPermissions = () => async (dispatch) => {
   try {
     const profileRes = await authRequest(dispatch, 'getProfile');
-    const data = profileRes?.data ?? profileRes;
-    const userData = data?.user ?? data?.data ?? data;
-
-    const permissions = await loadPermissionsForProfile(dispatch, profileRes, userData);
+    const permissions = loadPermissionsForProfile(profileRes);
     dispatch(refreshPermissionsSuccess(permissions));
   } catch (e) {
     console.error('Failed to refresh permissions:', e);
@@ -424,7 +400,7 @@ export const refreshAuthProfile = () => async (dispatch) => {
       dispatch(setCredentials(userData));
       localStorage.setItem('user', JSON.stringify(userData));
     }
-    const permissions = await loadPermissionsForProfile(dispatch, profileRes, userData);
+    const permissions = loadPermissionsForProfile(profileRes);
     dispatch(setPermissions(permissions));
     return userData;
   } catch (err) {
