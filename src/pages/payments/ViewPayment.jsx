@@ -129,6 +129,12 @@ const ViewPayment = () => {
   const transactionId = getTransactionIdDisplay(payment);
   const amount = getAmountDisplay(payment);
   const invoiceUrl = getInvoiceUrlDisplay(payment);
+  const invoiceStatus = getInvoiceStatusDisplay(payment).toLowerCase();
+  const invoiceExpiresAt = payment.invoice?.expires_at;
+  const invoiceExpired = invoiceExpiresAt
+    ? new Date(String(invoiceExpiresAt).replace(" ", "T")) < new Date()
+    : false;
+  const showInvoiceUrl = invoiceStatus === "unpaid" && !invoiceExpired;
 
   return (
     <PageLayout>
@@ -278,7 +284,7 @@ const ViewPayment = () => {
                 <Grid item xs={12} sm={4}>
                   <InfoItem
                     label="Invoice ID"
-                    value={payment?.invoice?.id ?? "—"}
+                    value={payment?.invoice?.custom_invoice_id ?? "—"}
                   />
                 </Grid>
 
@@ -310,34 +316,36 @@ const ViewPayment = () => {
                   />
                 </Grid>
 
-                <Grid item xs={12}>
-                  <Divider sx={{ my: 1 }} />
+                {showInvoiceUrl && (
+                  <Grid item xs={12}>
+                    <Divider sx={{ my: 1 }} />
 
-                  <Box
-                    sx={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                    }}
-                  >
-                    <Typography variant="body2">Invoice URL</Typography>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                      }}
+                    >
+                      <Typography variant="body2">Invoice URL</Typography>
 
-                    {invoiceUrl ? (
-                      <Button
-                        size="small"
-                        startIcon={<ContentCopyIcon />}
-                        onClick={async () => {
-                          await navigator.clipboard.writeText(invoiceUrl);
-                          toast.success("Copied");
-                        }}
-                      >
-                        Copy
-                      </Button>
-                    ) : (
-                      <Typography variant="body2">—</Typography>
-                    )}
-                  </Box>
-                </Grid>
+                      {invoiceUrl ? (
+                        <Button
+                          size="small"
+                          startIcon={<ContentCopyIcon />}
+                          onClick={async () => {
+                            await navigator.clipboard.writeText(invoiceUrl);
+                            toast.success("Copied");
+                          }}
+                        >
+                          Copy
+                        </Button>
+                      ) : (
+                        <Typography variant="body2">—</Typography>
+                      )}
+                    </Box>
+                  </Grid>
+                )}
               </Grid>
             </CardContent>
           </Card>

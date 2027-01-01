@@ -167,7 +167,11 @@ export const getNoteDisplay = (row) => {
 };
 
 export const getCcTypeDisplay = (row) => {
-  const v = row?.cc_type;
+  const v =
+    row?.cc_type ??
+    row?.card_type ??
+    row?.response?.cc_type ??
+    row?.response?.card?.type;
   return v != null && String(v).trim() !== "" ? String(v).trim() : "—";
 };
 
