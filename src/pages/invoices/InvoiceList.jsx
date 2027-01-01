@@ -158,6 +158,7 @@ const InvoiceList = () => {
 
   const showPaymentAccount = hasPermission('payment-account-list');
   const tableColumns = useMemo(() => [
+    { id: 'custom_invoice_id', label: 'Invoice ID' },
     { id: 'author', label: 'Author' },
     { id: 'lead', label: 'Lead name' },
     { id: 'amount', label: 'Amount' },
@@ -347,6 +348,9 @@ const InvoiceList = () => {
                   sx={{ cursor: row.id ? 'pointer' : 'default' }}
                   aria-label="View invoice"
                 >
+                  <TableCell sx={{ fontFamily: 'monospace', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                    {row.custom_invoice_id ?? '—'}
+                  </TableCell>
                   <TableCell>{row.author?.name ?? row.user?.name ?? '—'}</TableCell>
                   <TableCell>{row.order?.lead?.name ?? '—'}</TableCell>
                   <TableCell sx={{ whiteSpace: 'nowrap' }}>{formatMoney(getInvoiceAmountValue(row), row.currency)}</TableCell>

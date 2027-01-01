@@ -242,6 +242,14 @@ export default function InvoiceDetailContent({ inv, onViewPayment }) {
   return (
     <>
       <Grid container spacing={2}>
+        <Grid item xs={12}>
+          <Typography variant="caption" color="text.secondary" display="block">
+            Invoice ID
+          </Typography>
+          <Typography variant="h6" sx={{ fontFamily: 'monospace', fontWeight: 700 }}>
+            {inv.custom_invoice_id ?? '—'}
+          </Typography>
+        </Grid>
         {labelRow('Author', inv.author?.name ?? inv.user?.name)}
         {labelRow('Lead', leadName)}
         {labelRow('Status', typeof inv.status === 'string' ? inv.status : inv.status?.name)}
