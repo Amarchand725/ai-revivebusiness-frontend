@@ -11,6 +11,7 @@ export const PAYMENT_RELATIONS = [
   'invoice.order.lead',
   'invoice.brand',
   'invoice.account',
+  'invoice.paymentType',
   'paymentGateway',
 ];
 
